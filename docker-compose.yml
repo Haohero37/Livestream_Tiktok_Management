@@ -1,0 +1,17 @@
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: tiktok_livestream_db
+    restart: always
+    ports:
+      - "5432:5432"            # Map port 5432
+    environment:
+      POSTGRES_DB: livestream_management
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persist data when stopping containers
+
+volumes:
+  postgres_data:

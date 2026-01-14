@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: livestream-tiktok-management
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  jackson:
+      date-format: yyyy-MM-dd HH:mm:ss
+      time-zone: Asia/Ho_Chi_Minh
+      serialization:
+        write-dates-as-timestamps: false
+server:
+  port:  8080
